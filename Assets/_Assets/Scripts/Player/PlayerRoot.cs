@@ -8,7 +8,7 @@ using FishNet.Object;
 using System;
 using FishNet.Object.Synchronizing;
 
-public class PlayerRoot : NetworkBehaviour
+public class PlayerRoot : InformationBase
 {
     public SettingConfig settingConfig;
     public PlayerUI playerUI;
@@ -16,4 +16,5 @@ public class PlayerRoot : NetworkBehaviour
     public PlayerMove playerMove;
     public PlayerCamera playerCamera;
     public PlayerSetting playerSetting;
+    public PlayerSpawned playerSpawned;
 }

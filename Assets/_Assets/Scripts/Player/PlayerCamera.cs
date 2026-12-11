@@ -24,10 +24,6 @@ public class PlayerCamera : NetworkBehaviour
         this.camera1.SetParent(null);
         Debug.Log("camera = null");
     }
-    public override void OnStartServer()
-    {
-        base.OnStartServer();
-    }
     public override void OnStartClient()
     {
         base.OnStartClient();

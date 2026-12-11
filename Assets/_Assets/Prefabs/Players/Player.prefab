@@ -230,6 +230,7 @@ MonoBehaviour:
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: -4203027498442658119}
   _networkObjectCache: {fileID: -4203027498442658119}
+  number: 0
   settingConfig:
     controlDevice: 0
     sensitivity: 500
@@ -238,6 +239,7 @@ MonoBehaviour:
   playerMove: {fileID: 7400418962035928834}
   playerCamera: {fileID: 5293583638417028695}
   playerSetting: {fileID: -4202890513832453813}
+  playerSpawned: {fileID: 6915083338870347525}
 --- !u!114 &7400418962035928834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -294,6 +296,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a7cb3c8d802ee645b931708d41be09c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 3
+  _addedNetworkObject: {fileID: -4203027498442658119}
+  _networkObjectCache: {fileID: -4203027498442658119}
   camera1: {fileID: 111780558707583539}
   camera2: {fileID: 1303516194293955473}
   camera3: {fileID: 6216192340384739349}
@@ -312,10 +317,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2a4b22aa4c55c04aaf3a9fffee73230, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 3
+  _componentIndexCache: 4
   _addedNetworkObject: {fileID: -4203027498442658119}
   _networkObjectCache: {fileID: -4203027498442658119}
   playerUIManager: {fileID: 8149617291555874765, guid: 06b067c40b8902b41a908b3680fde87d, type: 3}
+  uiServer: {fileID: 0}
+  uiServerPrefab: {fileID: 7401867807131790251, guid: 0a9e433cfbfd3924baea53ea63505b33, type: 3}
 --- !u!114 &-4202890513832453813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -401,6 +408,7 @@ MonoBehaviour:
   - {fileID: 1954124651928370965}
   - {fileID: 7400418962035928834}
   - {fileID: 845189879693800168}
+  - {fileID: 5293583638417028695}
   - {fileID: 6915083338870347525}
   - {fileID: -970743625825221139}
   InitializedParentNetworkBehaviour: {fileID: 0}
@@ -413,7 +421,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584046714142268057
+  _initializedTimestamp: -8584046462273690874
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -432,9 +440,9 @@ MonoBehaviour:
   _spectatorInterpolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
-  <PrefabId>k__BackingField: 6
+  <PrefabId>k__BackingField: 12
   <SpawnableCollectionId>k__BackingField: 0
-  <AssetPathHash>k__BackingField: 12317578213976756303
+  <AssetPathHash>k__BackingField: 17719817802950689022
   SceneId: 0
   SerializedTransformProperties:
     Position: {x: 0, y: 0, z: 0}
@@ -453,7 +461,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 4
+  _componentIndexCache: 5
   _addedNetworkObject: {fileID: -4203027498442658119}
   _networkObjectCache: {fileID: -4203027498442658119}
   _componentConfiguration: 2

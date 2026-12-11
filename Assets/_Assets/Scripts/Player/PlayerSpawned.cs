@@ -11,6 +11,7 @@ public class PlayerSpawned : NetworkBehaviour
 {
     private PlayerRoot playerRoot;
     [SerializeField] private PlayerUIManager playerUIManager;
+    public UIServer uiServer, uiServerPrefab;
 
     public override void OnStartServer()
     {
@@ -31,6 +32,7 @@ public class PlayerSpawned : NetworkBehaviour
         this.playerRoot.playerUIManager = playerUIManager;
         playerUIManager.playerRoot = this.playerRoot;
         playerRoot.playerUI.Setup();
+        if (IsServerInitialized) uiServer = Instantiate(this.uiServerPrefab);
     }
     public void LoadCustomPlayer(Action onLoaded = null)
     {

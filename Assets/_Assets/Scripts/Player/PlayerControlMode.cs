@@ -15,6 +15,12 @@ public class PlayerControlMode : NetworkBehaviour
         if (!IsOwner) return;
         if (playerRoot.settingConfig.controlDevice == ControlDevice.Computer)
         {
+            if (Input.GetKeyDown(KeyCode.F12) && playerRoot.playerSpawned.uiServer != null)
+            {
+                if (playerRoot.playerSpawned.uiServer.gameObject.activeSelf) playerRoot.playerSpawned.uiServer.gameObject.SetActive(false);
+                else playerRoot.playerSpawned.uiServer.gameObject.SetActive(true);
+            }
+
             playerRoot.playerMove.moveVer = Input.GetAxis("Vertical");
             playerRoot.playerMove.moveHor = Input.GetAxis("Horizontal");
 

@@ -7,28 +7,6 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-
-[Serializable]
-public class HeightAndWidth
-{
-    public Scrollbar scroll;
-    public Button congButton;
-    public Button truButton;
-    public Text show;
-}
-[Serializable]
-public class DataCustomPlayer
-{
-    public float height;
-    public float width;
-    public string sex;
-}
-[Serializable]
-public class ListCustomPlayer
-{
-    public List<DataCustomPlayer> customPlayers = new List<DataCustomPlayer>();
-}
-
 public class CustomPlayer : MonoBehaviour
 {
     [Header("Player")]
