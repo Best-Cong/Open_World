@@ -10,9 +10,12 @@ GameObject:
   m_Component:
   - component: {fileID: 6186187274771536033}
   - component: {fileID: 6066709698875632361}
+  - component: {fileID: 559967264166281532}
+  - component: {fileID: 5094272909099324091}
   - component: {fileID: 636230078153162185}
   - component: {fileID: -6070722016449469580}
   - component: {fileID: 4314810534357190529}
+  - component: {fileID: 7666604442858381192}
   m_Layer: 8
   m_Name: Enemy Boss Test
   m_TagString: Untagged
@@ -30,7 +33,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3035342222997354236}
@@ -51,8 +54,52 @@ MonoBehaviour:
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: -6070722016449469580}
   _networkObjectCache: {fileID: -6070722016449469580}
-  number: 0
-  enemyData: {fileID: 11400000, guid: d357e7b62eed6704886937d6e0ab6aa4, type: 2}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  enemyData: {fileID: 11400000, guid: 0982e0fe10cf7e54da89d2eff04eca69, type: 2}
+  enemySpawnedData:
+    enemyInformation: {fileID: 0}
+    isDie: 0
+    spawner: {fileID: 0}
+    posSpawner: {x: 0, y: 0, z: 0}
+    numberSpawner: 0
+    numberEnemy: 0
+  targetPlayer: {fileID: 0}
+  navMeshAgent: {fileID: 636230078153162185}
+  animator: {fileID: 9007093151751318662}
+  enemyScan: {fileID: 559967264166281532}
+  enemyCombat: {fileID: 5094272909099324091}
+--- !u!114 &559967264166281532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 414326398056679665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6246a0c4544a49440bf8a586d22e2a88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5094272909099324091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 414326398056679665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c83340bb021d0ad4293683236d20f0b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: -6070722016449469580}
+  _networkObjectCache: {fileID: 0}
+  enemyInformation: {fileID: 0}
+  isAttack: 0
+  distane: 1
 --- !u!195 &636230078153162185
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -106,7 +153,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584046529032450995
+  _initializedTimestamp: -8584045777702022797
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -132,7 +179,7 @@ MonoBehaviour:
   SerializedTransformProperties:
     Position: {x: 0, y: 0, z: 0}
     Rotation: {x: 0, y: 0, z: 0, w: 1}
-    Scale: {x: 1, y: 1, z: 1}
+    Scale: {x: 2, y: 2, z: 2}
     IsValid: 1
 --- !u!114 &4314810534357190529
 MonoBehaviour:
@@ -181,6 +228,33 @@ MonoBehaviour:
     X: 0
     Y: 0
     Z: 0
+--- !u!54 &7666604442858381192
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 414326398056679665}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 112
+  m_CollisionDetection: 0
 --- !u!1001 &3284543417530257687
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -245,5 +319,10 @@ PrefabInstance:
 --- !u!4 &3035342222997354236 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e86d8f91e20f3ad499564996aae59707, type: 3}
+  m_PrefabInstance: {fileID: 3284543417530257687}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &9007093151751318662 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: e86d8f91e20f3ad499564996aae59707, type: 3}
   m_PrefabInstance: {fileID: 3284543417530257687}
   m_PrefabAsset: {fileID: 0}

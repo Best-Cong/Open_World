@@ -11,7 +11,6 @@ public class PlayerSpawned : NetworkBehaviour
 {
     private PlayerRoot playerRoot;
     [SerializeField] private PlayerUIManager playerUIManager;
-    public UIServer uiServer, uiServerPrefab;
 
     public override void OnStartServer()
     {
@@ -32,7 +31,8 @@ public class PlayerSpawned : NetworkBehaviour
         this.playerRoot.playerUIManager = playerUIManager;
         playerUIManager.playerRoot = this.playerRoot;
         playerRoot.playerUI.Setup();
-        if (IsServerInitialized) uiServer = Instantiate(this.uiServerPrefab);
+
+        if (IsServerInitialized) playerRoot.playerServer.SetupServer();
     }
     public void LoadCustomPlayer(Action onLoaded = null)
     {
@@ -70,8 +70,6 @@ public class PlayerSpawned : NetworkBehaviour
                 }
 
                 ApplyName(titleDisplayName);
-
-                Debug.Log($"[Player] Title Display Name: {titleDisplayName}");
             },
             error => Debug.LogError($"[Player] Lỗi lấy Display Name: {error.GenerateErrorReport()}")
         );

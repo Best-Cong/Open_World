@@ -15,12 +15,6 @@ public class PlayerControlMode : NetworkBehaviour
         if (!IsOwner) return;
         if (playerRoot.settingConfig.controlDevice == ControlDevice.Computer)
         {
-            if (Input.GetKeyDown(KeyCode.F12) && playerRoot.playerSpawned.uiServer != null)
-            {
-                if (playerRoot.playerSpawned.uiServer.gameObject.activeSelf) playerRoot.playerSpawned.uiServer.gameObject.SetActive(false);
-                else playerRoot.playerSpawned.uiServer.gameObject.SetActive(true);
-            }
-
             playerRoot.playerMove.moveVer = Input.GetAxis("Vertical");
             playerRoot.playerMove.moveHor = Input.GetAxis("Horizontal");
 
@@ -45,6 +39,12 @@ public class PlayerControlMode : NetworkBehaviour
                 playerRoot.playerCamera.axisX = playerRoot.playerUIManager.fixedTouchField.TouchDist.x;
                 playerRoot.playerCamera.axisY = playerRoot.playerUIManager.fixedTouchField.TouchDist.y;
             }
+        }
+        if (Input.GetKeyDown(KeyCode.F12))
+        {
+            if (playerRoot.playerServer.uiServer == null && !IsServerInitialized) return;
+            if (playerRoot.playerServer.uiServer.gameObject.activeSelf) playerRoot.playerServer.uiServer.gameObject.SetActive(false);
+            else playerRoot.playerServer.uiServer.gameObject.SetActive(true);
         }
     }
 }
