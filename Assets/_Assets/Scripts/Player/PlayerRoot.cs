@@ -1,12 +1,13 @@
-﻿using PlayFab;
+﻿using FishNet.Object;
+using FishNet.Object.Synchronizing;
+using PlayFab;
 using PlayFab.ClientModels;
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.UI;
-using FishNet.Object;
-using System;
-using FishNet.Object.Synchronizing;
 
 public class PlayerRoot : NetworkBehaviour
 {
@@ -41,7 +42,18 @@ public class PlayerRoot : NetworkBehaviour
         base.OnStopClient();
         healthCurrent.OnChange -= HealthCurrentUpdate;
     }
-
+    public void TakeDamage(DamageData damageData)
+    {
+        if (damageData.ignoreArmor)
+        {
+            healthCurrent.Value = Math.Max(0, healthCurrent.Value -= (damageData.damage + damageData.magicDamage));
+            return;
+        }
+        float damage = (damageData.damage = Math.Max(0, (damageData.damage - Armor.Value) + damageData.armorPiercing) +
+            (damageData.magicDamage = Math.Max(0, (damageData.magicDamage - magicArmor.Value) + damageData.magicDamage)));
+        if (damage > 0)
+            healthCurrent.Value = Math.Max(0, healthCurrent.Value -= damage);
+    }
     private void HealthCurrentUpdate(float value, float next, bool isServer){ if (this.healthBar != null) this.healthBar.fillAmount = next / value; }
     private void LevelUpdate(int value, int next, bool isServer) { if (levelText != null) this.levelText.text = next.ToString(); }
 
@@ -53,4 +65,5 @@ public class PlayerRoot : NetworkBehaviour
     public PlayerSetting playerSetting;
     public PlayerSpawned playerSpawned;
     public PlayerServer playerServer;
+    public PlayerCombat playerCombat;
 }

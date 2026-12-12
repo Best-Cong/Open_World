@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6186187274771536033}
   - component: {fileID: 6066709698875632361}
   - component: {fileID: 559967264166281532}
-  - component: {fileID: 5094272909099324091}
+  - component: {fileID: -7351764269066940198}
   - component: {fileID: 636230078153162185}
   - component: {fileID: -6070722016449469580}
   - component: {fileID: 4314810534357190529}
@@ -69,7 +69,7 @@ MonoBehaviour:
   navMeshAgent: {fileID: 636230078153162185}
   animator: {fileID: 9007093151751318662}
   enemyScan: {fileID: 559967264166281532}
-  enemyCombat: {fileID: 5094272909099324091}
+  enemyCombat: {fileID: 0}
 --- !u!114 &559967264166281532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82,7 +82,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6246a0c4544a49440bf8a586d22e2a88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &5094272909099324091
+--- !u!114 &-7351764269066940198
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -91,15 +91,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 414326398056679665}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c83340bb021d0ad4293683236d20f0b4, type: 3}
+  m_Script: {fileID: 11500000, guid: 1f1c8417f12e9be47bd0d038663d3170, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: -6070722016449469580}
   _networkObjectCache: {fileID: 0}
-  enemyInformation: {fileID: 0}
+  enemyInformation: {fileID: 6066709698875632361}
   isAttack: 0
-  distane: 1
+  distane: 2
 --- !u!195 &636230078153162185
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -142,6 +142,7 @@ MonoBehaviour:
   <PredictedOwner>k__BackingField: {fileID: 0}
   NetworkBehaviours:
   - {fileID: 6066709698875632361}
+  - {fileID: 0}
   - {fileID: 4314810534357190529}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
@@ -153,7 +154,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584045777702022797
+  _initializedTimestamp: -8584045454484535215
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1
@@ -193,7 +194,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 1
+  _componentIndexCache: 2
   _addedNetworkObject: {fileID: -6070722016449469580}
   _networkObjectCache: {fileID: -6070722016449469580}
   _componentConfiguration: 0

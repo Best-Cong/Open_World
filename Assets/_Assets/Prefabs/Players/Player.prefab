@@ -81,6 +81,7 @@ GameObject:
   - component: {fileID: 6915083338870347525}
   - component: {fileID: -4202890513832453813}
   - component: {fileID: 2566977542176744431}
+  - component: {fileID: -8125873743621707880}
   - component: {fileID: 6788249083267558778}
   - component: {fileID: 3248154127535437608}
   - component: {fileID: -4203027498442658119}
@@ -137,6 +138,7 @@ MonoBehaviour:
   playerSetting: {fileID: -4202890513832453813}
   playerSpawned: {fileID: 6915083338870347525}
   playerServer: {fileID: 2566977542176744431}
+  playerCombat: {fileID: -8125873743621707880}
 --- !u!114 &7400418962035928834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -249,6 +251,18 @@ MonoBehaviour:
   uiServer: {fileID: 0}
   uiServerPrefab: {fileID: 2885659020790062742, guid: 0a9e433cfbfd3924baea53ea63505b33, type: 3}
   spawnerManagement: {fileID: 3863064044424279119, guid: 7883a00dbdde58446a323207b7ef0a98, type: 3}
+--- !u!114 &-8125873743621707880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3693418469090206019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c2acc905b751c4c805ab7b2fc92f04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!54 &6788249083267558778
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -335,7 +349,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584045857547011216
+  _initializedTimestamp: -8584045291648384286
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1

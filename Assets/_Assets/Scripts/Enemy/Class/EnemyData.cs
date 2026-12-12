@@ -12,4 +12,12 @@ public class EnemyData : ScriptableObject
     public float distanceOutTarget = 15f;
     public float distanceOutSpawner = 15f;
     public float distanceAtacck = 1.5f;
+
+    public float damage;
+    public float magicDamage;
+
+    public float armorPiercing;
+    public float magicPenetration;
+
+    public bool ignoreArmor;
 }

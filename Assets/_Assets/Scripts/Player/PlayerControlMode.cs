@@ -23,6 +23,12 @@ public class PlayerControlMode : NetworkBehaviour
 
             if (Input.GetKeyDown(KeyCode.Escape)) playerRoot.playerUI.OpendPanel(playerRoot.playerUIManager.settingPanel);
             if (Input.GetKeyDown(KeyCode.Tab)) playerRoot.playerUI.OpendPanel(playerRoot.playerUIManager.inventoryPanel);
+
+            //Combat
+            if (Input.GetKeyDown(KeyCode.Alpha1)) this.playerRoot.playerCombat.Choose(1);
+            if (Input.GetKeyDown(KeyCode.Alpha2)) this.playerRoot.playerCombat.Choose(2);
+            if (Input.GetKeyDown(KeyCode.Alpha3)) this.playerRoot.playerCombat.Choose(3);
+            if (Input.GetKeyDown(KeyCode.Alpha4)) this.playerRoot.playerCombat.Choose(4);
         }
         else if (playerRoot.settingConfig.controlDevice == ControlDevice.GameController)
         {

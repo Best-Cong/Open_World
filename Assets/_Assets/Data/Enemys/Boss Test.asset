@@ -19,3 +19,10 @@ MonoBehaviour:
   moveSpeed: 3
   distanceScan: 10
   distanceOutTarget: 15
+  distanceOutSpawner: 15
+  distanceAtacck: 1.5
+  damage: 10
+  magicDamage: 0
+  armorPiercing: 0
+  magicPenetration: 0
+  ignoreArmor: 0
