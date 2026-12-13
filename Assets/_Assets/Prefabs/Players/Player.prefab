@@ -74,6 +74,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2278802540171134193}
   - component: {fileID: 1954124651928370965}
+  - component: {fileID: 1033427890413872390}
   - component: {fileID: 7400418962035928834}
   - component: {fileID: -907640866680604806}
   - component: {fileID: 845189879693800168}
@@ -125,6 +126,8 @@ MonoBehaviour:
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: -4203027498442658119}
   _networkObjectCache: {fileID: -4203027498442658119}
+  listItems:
+    itemDatas: []
   healthBar: {fileID: 0}
   levelText: {fileID: 0}
   expBar: {fileID: 0}
@@ -139,6 +142,18 @@ MonoBehaviour:
   playerSpawned: {fileID: 6915083338870347525}
   playerServer: {fileID: 2566977542176744431}
   playerCombat: {fileID: -8125873743621707880}
+--- !u!114 &1033427890413872390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3693418469090206019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b372e6a88b98044eb40887b2cba859f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &7400418962035928834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349,7 +364,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584045291648384286
+  _initializedTimestamp: -8584044465204845218
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1

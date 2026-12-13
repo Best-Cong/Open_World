@@ -55,19 +55,19 @@ MonoBehaviour:
     - enemyInformation: {fileID: 0}
       isDie: 0
       spawner: {fileID: 0}
-      posSpawner: {x: 10, y: 2, z: 10}
+      posSpawner: {x: 10, y: 2, z: 15}
       numberSpawner: 0
       numberEnemy: 0
     - enemyInformation: {fileID: 0}
       isDie: 0
       spawner: {fileID: 0}
-      posSpawner: {x: -10, y: 2, z: 10}
+      posSpawner: {x: -10, y: 2, z: 15}
       numberSpawner: 0
       numberEnemy: 0
     - enemyInformation: {fileID: 0}
       isDie: 0
       spawner: {fileID: 0}
-      posSpawner: {x: 0, y: 2, z: 9}
+      posSpawner: {x: 0, y: 2, z: 13}
       numberSpawner: 0
       numberEnemy: 0
 --- !u!114 &3863064044424279119
@@ -100,7 +100,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584045861220130450
+  _initializedTimestamp: -8584044463682021941
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1

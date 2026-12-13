@@ -25,6 +25,9 @@ public class PlayerRoot : NetworkBehaviour
     [Header("Inventory")]
     public ListItems listItems;
 
+    [Header("Input F")]
+    
+
     [Header("UI")]
     public Image healthBar;
     public Text levelText;
