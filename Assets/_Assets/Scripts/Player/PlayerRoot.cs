@@ -22,6 +22,9 @@ public class PlayerRoot : NetworkBehaviour
 
     public readonly SyncVar<int> level = new SyncVar<int>();
 
+    [Header("Inventory")]
+    public ListItems listItems;
+
     [Header("UI")]
     public Image healthBar;
     public Text levelText;
@@ -50,7 +53,7 @@ public class PlayerRoot : NetworkBehaviour
             return;
         }
         float damage = (damageData.damage = Math.Max(0, (damageData.damage - Armor.Value) + damageData.armorPiercing) +
-            (damageData.magicDamage = Math.Max(0, (damageData.magicDamage - magicArmor.Value) + damageData.magicDamage)));
+            (damageData.magicDamage = Math.Max(0, (damageData.magicDamage - magicArmor.Value) + damageData.magicPenetration)));
         if (damage > 0)
             healthCurrent.Value = Math.Max(0, healthCurrent.Value -= damage);
     }
