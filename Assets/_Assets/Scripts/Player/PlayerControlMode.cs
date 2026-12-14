@@ -24,6 +24,9 @@ public class PlayerControlMode : NetworkBehaviour
             if (Input.GetKeyDown(KeyCode.Escape)) playerRoot.playerUI.OpendPanel(playerRoot.playerUIManager.settingPanel);
             if (Input.GetKeyDown(KeyCode.Tab)) playerRoot.playerUI.OpendPanel(playerRoot.playerUIManager.inventoryPanel);
 
+            if (Input.GetKeyDown(KeyCode.F)) playerRoot.inputF.OnClick(true);
+            if (Input.GetKeyUp(KeyCode.F)) playerRoot.inputF.OnClick(false);
+
             //Combat
             if (Input.GetKeyDown(KeyCode.Alpha1)) this.playerRoot.playerCombat.Choose(1);
             if (Input.GetKeyDown(KeyCode.Alpha2)) this.playerRoot.playerCombat.Choose(2);

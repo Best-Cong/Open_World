@@ -14,20 +14,20 @@ public class PlayerInventory : MonoBehaviour
     {
         this.playerRoot = GetComponent<PlayerRoot>();
     }
-    public void AddItem(string itemId, bool isStackable, int amount = 1)
+    public void AddItem(ItemData itemData, int amount = 1)
     {
-        if (playerRoot.listItems == null || string.IsNullOrEmpty(itemId)) return;
+        if (playerRoot.listItems == null || string.IsNullOrEmpty(itemData.itemId)) return;
 
-        if (isStackable)
+        if (itemData.isStackable)
         {
-            ItemEntry existing = playerRoot.listItems.itemDatas.Find(x => x.itemId == itemId);
+            ItemEntry existing = playerRoot.listItems.itemDatas.Find(x => x.itemId == itemData.itemId);
             if (existing != null)
             {
                 existing.amount += amount;
             }
             playerRoot.listItems.itemDatas.Add(new ItemEntry
             {
-                itemId = itemId,
+                itemId = itemData.itemId,
                 amount = amount,
             });
         }
@@ -37,7 +37,7 @@ public class PlayerInventory : MonoBehaviour
             {
                 playerRoot.listItems.itemDatas.Add(new ItemEntry
                 {
-                    itemId = itemId,
+                    itemId = itemData.itemId,
                     amount = 1,
                 });
             }

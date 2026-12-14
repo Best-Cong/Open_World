@@ -26,7 +26,7 @@ public class PlayerRoot : NetworkBehaviour
     public ListItems listItems;
 
     [Header("Input F")]
-    
+    public GetInputF getInputF;
 
     [Header("UI")]
     public Image healthBar;
@@ -72,4 +72,6 @@ public class PlayerRoot : NetworkBehaviour
     public PlayerSpawned playerSpawned;
     public PlayerServer playerServer;
     public PlayerCombat playerCombat;
+    public InputF inputF;
+    public PlayerInventory playerInventory;
 }
