@@ -23,7 +23,7 @@ public class PlayerRoot : NetworkBehaviour
     public readonly SyncVar<int> level = new SyncVar<int>();
 
     [Header("Inventory")]
-    public ListItems listItems;
+    public InventorySaveData inventorySaveData;
 
     [Header("Input F")]
     public GetInputF getInputF;

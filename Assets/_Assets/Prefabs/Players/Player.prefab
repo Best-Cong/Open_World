@@ -128,8 +128,8 @@ MonoBehaviour:
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: -4203027498442658119}
   _networkObjectCache: {fileID: -4203027498442658119}
-  listItems:
-    itemDatas: []
+  inventorySaveData:
+    items: []
   getInputF: {fileID: 0}
   healthBar: {fileID: 0}
   levelText: {fileID: 0}
@@ -387,7 +387,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584044210213085238
+  _initializedTimestamp: -8584043551644513402
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1

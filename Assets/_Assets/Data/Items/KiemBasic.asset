@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: KiemBasic
   m_EditorClassIdentifier: 
   icon: {fileID: 21300000, guid: 3cb1ad3ea931af347830033285766128, type: 3}
-  name: 
+  name: "Ki\u1EBFm C\u01A1 B\u1EA3n"
   itemId: 1002
   amount: 0
+  isStackable: 0
   speedAttack: 0.25
   isEquipment: 1
   isEquipmented: 0
-  damage: 15
+  damage: 10
   magicDamage: 0
   armorPiercing: 0
   magicPenetration: 0

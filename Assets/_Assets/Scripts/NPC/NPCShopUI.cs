@@ -8,17 +8,12 @@ public class NPCShopUI : UIShopBase
     [SerializeField] private Transform listPanel;
     public ItemPanel itemPanelPrefab;
     [SerializeField] private List<ItemPanel> itemPanels = new List<ItemPanel>();
-    public void Start()
+    private void Start()
     {
         this.itemPanelPrefab.gameObject.SetActive(false);
-        if (itemPanels != null)
-        {
-            for (int i = 0; i < this.itemPanels.Count; i++)
-            {
-                Destroy(this.itemPanels[i]);
-            }
-            this.itemPanels.Clear();
-        }
+    }
+    private void OnEnable()
+    {
         for (int i = 0; i < data.Count; i++)
         {
             ItemPanel itemPanel = Instantiate(itemPanelPrefab);
@@ -28,9 +23,42 @@ public class NPCShopUI : UIShopBase
 
             itemPanel.itemData = this.data[i];
             itemPanel.icon.sprite = this.data[i].icon;
-            itemPanel.title.text = this.data[i].name + "\b" +
-                "Sát thương: " + this.data[i].damage;
+
+            itemPanel.title.text = Title(this.data[i]);
         }
+    }
+    private void OnDisable()
+    {
+        if (itemPanels != null)
+        {
+            for (int i = 0; i < this.itemPanels.Count; i++)
+            {
+                Destroy(this.itemPanels[i].gameObject);
+            }
+            this.itemPanels.Clear();
+        }
+    }
+    private string Title(ItemData itemData)
+    {
+        string damage = "";
+        string magicDamage = "";
+        string armorPiercing = "";
+        string magicPenetration = "";
+
+        if (itemData.damage > 0)
+            damage = ($"Sát thương: {itemData.damage}");
+        if (itemData.magicDamage > 0)
+            magicDamage = ($"Sát thương phép: {itemData.magicDamage}");
+        if (itemData.armorPiercing > 0)
+            armorPiercing = ($"Xuyên giáp: {itemData.armorPiercing}");
+        if (itemData.magicPenetration > 0)
+            magicPenetration = ($"Xuyên giáp phép: {itemData.magicPenetration}"); ;
+
+        string title = itemData.name + "\n" +
+            damage + armorPiercing + "\n" + 
+            magicDamage + magicPenetration;
+
+        return title;
     }
     public override void OpenPanel()
     {

@@ -1,80 +1,73 @@
-﻿using System;
+﻿using PlayFab;
+using PlayFab.ClientModels;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 public class PlayerInventory : MonoBehaviour
 {
     private PlayerRoot playerRoot;
-    private string FilePath => Path.Combine(Application.persistentDataPath, "Inventory");
     private void Awake()
     {
         this.playerRoot = GetComponent<PlayerRoot>();
     }
     public void AddItem(ItemData itemData, int amount = 1)
     {
-        if (playerRoot.listItems == null || string.IsNullOrEmpty(itemData.itemId)) return;
+        if (playerRoot.inventorySaveData == null || string.IsNullOrEmpty(itemData.itemId)) return;
 
         if (itemData.isStackable)
         {
-            ItemEntry existing = playerRoot.listItems.itemDatas.Find(x => x.itemId == itemData.itemId);
-            if (existing != null)
-            {
-                existing.amount += amount;
-            }
-            playerRoot.listItems.itemDatas.Add(new ItemEntry
-            {
-                itemId = itemData.itemId,
-                amount = amount,
-            });
+            
         }
         else
         {
-            for (int i = 0; i < amount; i++)
+            
+        }
+    }
+    public void Save()
+    {
+        string json = JsonUtility.ToJson(playerRoot.inventorySaveData, true);
+        var request = new UpdateUserDataRequest
+        {
+            Data = new Dictionary<string, string>
             {
-                playerRoot.listItems.itemDatas.Add(new ItemEntry
-                {
-                    itemId = itemData.itemId,
-                    amount = 1,
-                });
+                { "INVENTORY_KEY",json }
             }
-        }
+        };
+        PlayFabClientAPI.UpdateUserData(request,
+            result => Debug.Log("[Inventory] Đã lưu túi đồ lên PlayFab!"),
+            error => Debug.LogError($"[Inventory] Lỗi lưu đồ: {error.GenerateErrorReport()}")
+        );
     }
-    public void _Save()
+    public void Load(Action onLoaded = null)
     {
-        try
+        var request = new GetUserDataRequest
         {
-            string json = JsonUtility.ToJson(playerRoot.listItems, true);
-            File.WriteAllText(FilePath, json);
-            Debug.Log("Save");
-        }
-        catch (Exception ex)
-        {
-            Debug.LogError($"Lỗi lưu file cài đặt JSON: {ex.Message}");
-        }
-    }
-    public void LoadSettings()
-    {
-        try
-        {
-            string json = File.ReadAllText(FilePath);
-            if (!string.IsNullOrWhiteSpace(json))
+            Keys = new List<string> { "INVENTORY_KEY" }
+        };
+
+        PlayFabClientAPI.GetUserData(request,
+            result =>
             {
-                ListItems loaded = JsonUtility.FromJson<ListItems>(json);
-                if (loaded != null)
+                if (result.Data != null && result.Data.TryGetValue("INVENTORY_KEY", out var record) && !string.IsNullOrEmpty(record.Value))
                 {
-                    playerRoot.listItems = loaded;
+                    playerRoot.inventorySaveData = JsonUtility.FromJson<InventorySaveData>(record.Value) ?? new InventorySaveData();
+                    Debug.Log($"[Inventory] Đã tải {playerRoot.inventorySaveData.items} loại vật phẩm.");
                 }
-            }
-        }
-        catch (Exception ex)
-        {
-            Debug.LogError($"Lỗi đọc file cài đặt JSON: {ex.Message}");
-            playerRoot.settingConfig = new SettingConfig();
-        }
+                else
+                {
+                    playerRoot.inventorySaveData = new InventorySaveData();
+                    Debug.Log("[Inventory] Tài khoản mới, khởi tạo túi đồ trống.");
+                }
+
+                onLoaded?.Invoke();
+            },
+            error => Debug.LogError($"[Inventory] Lỗi tải đồ: {error.GenerateErrorReport()}")
+        );
     }
     [CustomEditor(typeof(PlayerInventory))]
     public class SaveInventory : Editor
@@ -93,7 +86,7 @@ public class PlayerInventory : MonoBehaviour
                     Debug.LogWarning("Chỉ bấm test khi đang ở chế độ Play!");
                     return;
                 }
-                playerInventory._Save();
+                playerInventory.Save();
             }
             if (GUILayout.Button("Load"))
             {
@@ -102,7 +95,7 @@ public class PlayerInventory : MonoBehaviour
                     Debug.LogWarning("Chỉ bấm test khi đang ở chế độ Play!");
                     return;
                 }
-                playerInventory.LoadSettings();
+                playerInventory.Load();
             }
         }
     }
